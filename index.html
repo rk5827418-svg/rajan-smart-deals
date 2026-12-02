@@ -1,175 +1,349 @@
 <!DOCTYPE html>
 <html lang="hi">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>RAJAN SMART DEALS</title>
-<style>
-*{margin:0;padding:0;box-sizing:border-box}
-body{font-family:Arial,sans-serif;background:#f4f6fb;color:#222}
-header{background:linear-gradient(120deg,#101c45,#1768d5);color:white;padding:22px 15px;text-align:center}
-header h1{font-size:27px}
-header p{margin-top:7px}
-nav{display:flex;justify-content:center;flex-wrap:wrap;gap:8px;padding:12px;background:white;position:sticky;top:0;z-index:5;box-shadow:0 2px 8px #ddd}
-nav a{color:#174c9b;text-decoration:none;font-weight:bold;font-size:13px;padding:8px}
-.container{max-width:1100px;margin:auto;padding:15px}
-.hero{background:linear-gradient(120deg,#173b80,#438bfa);color:white;padding:28px 18px;border-radius:15px;margin-bottom:18px}
-.hero h2{font-size:25px;margin-bottom:10px}
-.search{width:100%;padding:14px;border:1px solid #ddd;border-radius:10px;font-size:16px;margin:15px 0}
-.categories{display:flex;gap:8px;overflow-x:auto;padding:5px 0 15px}
-.categories button{white-space:nowrap;border:0;background:#e1eaff;color:#164da1;padding:11px 16px;border-radius:20px;font-weight:bold;cursor:pointer}
-.categories button.active{background:#155bc0;color:white}
-.section-title{margin:15px 0;font-size:21px}
-.products{display:grid;grid-template-columns:repeat(2,1fr);gap:13px}
-.card{background:white;border-radius:13px;padding:11px;box-shadow:0 2px 10px #00000012}
-.product-img{height:125px;background:#edf2ff;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:55px}
-.card h3{font-size:15px;margin:10px 0}
-.price{color:#168344;font-size:19px;font-weight:bold}
-.old{color:#888;text-decoration:line-through;font-size:12px;margin-left:5px}
-.card button{width:100%;padding:10px;margin-top:9px;border:0;border-radius:8px;background:#145bc1;color:white;font-weight:bold;cursor:pointer}
-.card button.share{background:#159b62}
-.tag{font-size:11px;background:#fff0d6;color:#a66a00;padding:4px 7px;border-radius:5px}
-footer{text-align:center;background:#101c45;color:white;padding:25px 12px;margin-top:30px}
-footer a{color:#8fc4ff}
-.contact{position:fixed;bottom:18px;right:15px;background:#16a05b;color:white;padding:14px 17px;border-radius:30px;text-decoration:none;font-weight:bold;box-shadow:0 3px 12px #777;z-index:10}
-.empty{text-align:center;padding:25px;display:none}
-@media(min-width:650px){.products{grid-template-columns:repeat(4,1fr)}}
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#4f46e5">
+  <title>मेरी To-Do List</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --primary: #4f46e5;
+      --primary-dark: #4338ca;
+      --ink: #1f2937;
+      --muted: #6b7280;
+      --line: #e5e7eb;
+      --surface: #ffffff;
+      --background: #f3f4f8;
+      --danger: #dc2626;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      min-height: 100vh;
+      margin: 0;
+      padding: 48px 16px;
+      background: radial-gradient(circle at top left, #e0e7ff 0, transparent 34%), var(--background);
+      color: var(--ink);
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+
+    button, input { font: inherit; }
+    button { cursor: pointer; }
+
+    .app {
+      width: min(100%, 620px);
+      margin: 0 auto;
+      overflow: hidden;
+      border: 1px solid #e8eaf2;
+      border-radius: 22px;
+      background: var(--surface);
+      box-shadow: 0 24px 70px #25305a18;
+    }
+
+    .app-header {
+      padding: 30px 30px 26px;
+      color: #fff;
+      background: linear-gradient(130deg, #4338ca, #6366f1 65%, #818cf8);
+    }
+
+    .eyebrow { margin: 0 0 8px; font-size: 13px; font-weight: 700; opacity: .85; }
+    h1 { margin: 0; font-size: clamp(26px, 6vw, 34px); letter-spacing: -.5px; }
+    .subtitle { margin: 8px 0 0; color: #eef2ff; font-size: 15px; }
+
+    .content { padding: 24px 30px 28px; }
+
+    .task-form { display: flex; gap: 10px; }
+    .task-input {
+      width: 100%;
+      min-width: 0;
+      padding: 13px 15px;
+      border: 1px solid #d1d5db;
+      border-radius: 11px;
+      outline: none;
+      color: var(--ink);
+      background: #fff;
+      transition: border-color .2s, box-shadow .2s;
+    }
+    .task-input:focus { border-color: var(--primary); box-shadow: 0 0 0 3px #4f46e526; }
+
+    .add-button {
+      flex: 0 0 auto;
+      padding: 0 19px;
+      border: 0;
+      border-radius: 11px;
+      color: #fff;
+      background: var(--primary);
+      font-weight: 700;
+      transition: background .2s, transform .2s;
+    }
+    .add-button:hover { background: var(--primary-dark); }
+    .add-button:active { transform: scale(.97); }
+
+    .toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin: 23px 0 12px;
+    }
+
+    .filters { display: flex; flex-wrap: wrap; gap: 5px; }
+    .filter-button {
+      padding: 7px 11px;
+      border: 0;
+      border-radius: 8px;
+      color: var(--muted);
+      background: transparent;
+      font-size: 13px;
+      font-weight: 650;
+    }
+    .filter-button:hover { background: #f3f4f6; }
+    .filter-button[aria-pressed="true"] { color: var(--primary); background: #eef2ff; }
+
+    .clear-button {
+      padding: 7px 0 7px 8px;
+      border: 0;
+      color: var(--muted);
+      background: transparent;
+      font-size: 12px;
+      white-space: nowrap;
+    }
+    .clear-button:hover { color: var(--danger); }
+    .clear-button:disabled { cursor: default; opacity: .45; }
+
+    .task-list { display: grid; gap: 9px; padding: 0; margin: 0; list-style: none; }
+    .task-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-height: 57px;
+      padding: 10px 11px 10px 14px;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      background: #fff;
+      animation: appear .18s ease-out;
+    }
+    @keyframes appear { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+
+    .task-checkbox {
+      width: 19px;
+      height: 19px;
+      flex: 0 0 auto;
+      accent-color: var(--primary);
+      cursor: pointer;
+    }
+
+    .task-text { flex: 1; min-width: 0; overflow-wrap: anywhere; line-height: 1.45; }
+    .task-item.completed .task-text { color: #9ca3af; text-decoration: line-through; }
+
+    .delete-button {
+      display: grid;
+      width: 34px;
+      height: 34px;
+      flex: 0 0 auto;
+      place-items: center;
+      border: 0;
+      border-radius: 9px;
+      color: #9ca3af;
+      background: transparent;
+      font-size: 20px;
+      line-height: 1;
+    }
+    .delete-button:hover { color: var(--danger); background: #fef2f2; }
+
+    .empty-state {
+      padding: 34px 12px 30px;
+      color: var(--muted);
+      text-align: center;
+    }
+    .empty-icon { display: block; margin-bottom: 10px; font-size: 32px; }
+    .empty-state p { margin: 0; }
+
+    .summary {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      margin-top: 18px;
+      padding-top: 15px;
+      border-top: 1px solid #f0f1f4;
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    button:focus-visible, input:focus-visible { outline: 3px solid #818cf8; outline-offset: 2px; }
+
+    @media (max-width: 480px) {
+      body { padding: 18px 10px; }
+      .app { border-radius: 17px; }
+      .app-header { padding: 24px 21px 22px; }
+      .content { padding: 19px 17px 22px; }
+      .toolbar { align-items: flex-start; }
+      .filters { gap: 1px; }
+      .filter-button { padding: 7px 8px; }
+      .add-button { padding: 0 14px; }
+    }
+  </style>
 </head>
 <body>
+  <main class="app" aria-labelledby="page-title">
+    <header class="app-header">
+      <p class="eyebrow">आपका दिन, बेहतर तरीके से</p>
+      <h1 id="page-title">✅ मेरी To-Do List</h1>
+      <p class="subtitle">काम लिखें, पूरा करें और अपनी प्रगति देखें।</p>
+    </header>
 
-<header id="home">
-<h1>🛍️ RAJAN SMART DEALS</h1>
-<p>हर दिन शानदार ऑफर और बेहतरीन कीमत!</p>
-</header>
+    <section class="content" aria-label="कार्य सूची">
+      <form class="task-form" id="taskForm">
+        <input class="task-input" id="taskInput" type="text" maxlength="200" placeholder="आज क्या करना है?" autocomplete="off" aria-label="नया काम लिखें" required>
+        <button class="add-button" type="submit">जोड़ें</button>
+      </form>
 
-<nav>
-<a href="#home">Home</a>
-<a href="#deals">Best Deals</a>
-<a href="#products">Products</a>
-<a href="#contact">Contact</a>
-</nav>
+      <div class="toolbar">
+        <div class="filters" role="group" aria-label="काम फ़िल्टर करें">
+          <button class="filter-button" type="button" data-filter="all" aria-pressed="true">सभी</button>
+          <button class="filter-button" type="button" data-filter="active" aria-pressed="false">बाकी</button>
+          <button class="filter-button" type="button" data-filter="completed" aria-pressed="false">पूरे हुए</button>
+        </div>
+        <button class="clear-button" id="clearCompleted" type="button">पूरे काम हटाएँ</button>
+      </div>
 
-<main class="container">
+      <ul class="task-list" id="taskList" aria-live="polite"></ul>
+      <div class="empty-state" id="emptyState">
+        <span class="empty-icon" aria-hidden="true">📝</span>
+        <p>अभी कोई काम नहीं है। ऊपर अपना पहला काम जोड़ें!</p>
+      </div>
 
-<section class="hero">
-<h2>🔥 Welcome to Rajan Smart Deals</h2>
-<p>Mobile, Fashion और Shopping के शानदार ऑफर एक ही जगह।</p>
-</section>
+      <div class="summary" aria-live="polite">
+        <span id="remainingCount">0 काम बाकी</span>
+        <span id="savedStatus">आपके डिवाइस पर सेव होता है</span>
+      </div>
+    </section>
+  </main>
 
-<input class="search" id="search" type="search"
-placeholder="🔍 अपना सामान खोजें..." oninput="render()">
+  <script>
+    const STORAGE_KEY = "rajan-todo-tasks-v1";
+    const taskForm = document.getElementById("taskForm");
+    const taskInput = document.getElementById("taskInput");
+    const taskList = document.getElementById("taskList");
+    const emptyState = document.getElementById("emptyState");
+    const remainingCount = document.getElementById("remainingCount");
+    const clearCompletedButton = document.getElementById("clearCompleted");
+    const filterButtons = document.querySelectorAll("[data-filter]");
 
-<h2 class="section-title">Shop by Category</h2>
+    let currentFilter = "all";
+    let tasks = loadTasks();
 
-<div class="categories">
-<button class="active" onclick="category('All',this)">All</button>
-<button onclick="category('Mobile',this)">📱 Mobile</button>
-<button onclick="category('Fashion',this)">👕 Fashion</button>
-<button onclick="category('Electronics',this)">🎧 Electronics</button>
-<button onclick="category('Home',this)">🏠 Home</button>
-</div>
+    function loadTasks() {
+      try {
+        const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
+        if (!Array.isArray(saved)) return [];
+        return saved.filter(task =>
+          task && typeof task.id === "string" && typeof task.text === "string" &&
+          typeof task.completed === "boolean"
+        );
+      } catch (error) {
+        console.warn("Saved tasks could not be loaded.", error);
+        return [];
+      }
+    }
 
-<h2 class="section-title" id="deals">⭐ Best Deals</h2>
-<div class="products" id="products"></div>
-<div class="empty" id="empty">कोई प्रोडक्ट नहीं मिला।</div>
+    function saveTasks() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(tasks));
+        document.getElementById("savedStatus").textContent = "आपके डिवाइस पर सेव होता है";
+      } catch (error) {
+        document.getElementById("savedStatus").textContent = "सेव नहीं हो सका";
+        console.warn("Tasks could not be saved to local storage.", error);
+      }
+    }
 
-<section id="contact" style="margin-top:30px;background:white;padding:20px;border-radius:12px">
-<h2>📞 Contact Us</h2>
-<p style="margin:12px 0">किसी ऑफर या प्रोडक्ट की जानकारी के लिए संपर्क करें।</p>
-<a id="whatsapp" href="#" style="color:#159b62;font-weight:bold">WhatsApp पर संपर्क करें</a>
-</section>
+    function renderTasks() {
+      taskList.replaceChildren();
+      const visibleTasks = tasks.filter(task => {
+        if (currentFilter === "active") return !task.completed;
+        if (currentFilter === "completed") return task.completed;
+        return true;
+      });
 
-</main>
+      for (const task of visibleTasks) {
+        const item = document.createElement("li");
+        item.className = `task-item${task.completed ? " completed" : ""}`;
 
-<footer>
-<h2>RAJAN SMART DEALS</h2>
-<p>Smart Shopping • Smart Saving</p>
-<p style="margin-top:10px">© 2026 Rajan Smart Deals</p>
-<p style="margin-top:8px">
-<a href="#home">Home</a> |
-<a href="#products">Products</a> |
-<a href="#contact">Contact</a>
-</p>
-</footer>
+        const checkbox = document.createElement("input");
+        checkbox.type = "checkbox";
+        checkbox.className = "task-checkbox";
+        checkbox.checked = task.completed;
+        checkbox.setAttribute("aria-label", task.completed ? `पूरा हुआ: ${task.text}` : `पूरा करें: ${task.text}`);
+        checkbox.addEventListener("change", () => toggleTask(task.id));
 
-<a class="contact" id="floatingWhatsApp" href="#">WhatsApp 💬</a>
+        const text = document.createElement("span");
+        text.className = "task-text";
+        text.textContent = task.text;
 
-<script>
-// अपनी WhatsApp संख्या यहाँ डालें (91 के साथ, बिना + के)
-const WHATSAPP_NUMBER = "91XXXXXXXXXX";
+        const deleteButton = document.createElement("button");
+        deleteButton.type = "button";
+        deleteButton.className = "delete-button";
+        deleteButton.textContent = "×";
+        deleteButton.setAttribute("aria-label", `हटाएँ: ${task.text}`);
+        deleteButton.addEventListener("click", () => deleteTask(task.id));
 
-// अपने असली Affiliate Links यहाँ डालें
-const products = [
-{name:"Smartphone",category:"Mobile",price:9999,old:12999,icon:"📱",link:""},
-{name:"Wireless Earbuds",category:"Electronics",price:799,old:1499,icon:"🎧",link:""},
-{name:"Men's T-Shirt",category:"Fashion",price:399,old:799,icon:"👕",link:""},
-{name:"Smart Watch",category:"Electronics",price:1299,old:2499,icon:"⌚",link:""},
-{name:"Women's Fashion",category:"Fashion",price:599,old:999,icon:"👗",link:""},
-{name:"Bluetooth Speaker",category:"Electronics",price:999,old:1799,icon:"🔊",link:""},
-{name:"Home Accessories",category:"Home",price:499,old:899,icon:"🏠",link:""},
-{name:"Mobile Cover",category:"Mobile",price:199,old:399,icon:"📲",link:""}
-];
+        item.append(checkbox, text, deleteButton);
+        taskList.append(item);
+      }
 
-let selectedCategory="All";
+      emptyState.hidden = visibleTasks.length !== 0;
+      const remaining = tasks.filter(task => !task.completed).length;
+      remainingCount.textContent = `${remaining} काम बाकी`;
+      clearCompletedButton.disabled = !tasks.some(task => task.completed);
+    }
 
-function render(){
-const query=document.getElementById("search").value.toLowerCase();
-const filtered=products.filter(p=>
-(selectedCategory==="All"||p.category===selectedCategory)&&
-p.name.toLowerCase().includes(query)
-);
-const area=document.getElementById("products");
-area.innerHTML="";
-document.getElementById("empty").style.display=filtered.length?"none":"block";
+    function addTask(text) {
+      tasks.unshift({ id: crypto.randomUUID ? crypto.randomUUID() : `${Date.now()}-${Math.random()}`, text, completed: false });
+      saveTasks();
+      renderTasks();
+    }
 
-filtered.forEach(p=>{
-const index=products.indexOf(p);
-area.innerHTML+=`
-<div class="card">
-<div class="product-img">${p.icon}</div>
-<span class="tag">SPECIAL DEAL</span>
-<h3>${p.name}</h3>
-<p class="price">₹${p.price}<span class="old">₹${p.old}</span></p>
-<button onclick="buy(${index})">🛒 Buy Now</button>
-<button class="share" onclick="share(${index})">📢 Share</button>
-</div>`;
-});
-}
+    function toggleTask(id) {
+      tasks = tasks.map(task => task.id === id ? { ...task, completed: !task.completed } : task);
+      saveTasks();
+      renderTasks();
+    }
 
-function category(name,button){
-selectedCategory=name;
-document.querySelectorAll(".categories button").forEach(b=>b.classList.remove("active"));
-button.classList.add("active");
-render();
-}
+    function deleteTask(id) {
+      tasks = tasks.filter(task => task.id !== id);
+      saveTasks();
+      renderTasks();
+    }
 
-function buy(index){
-const p=products[index];
-if(p.link){
-window.open(p.link,"_blank");
-}else{
-alert("यह डेमो प्रोडक्ट है। असली खरीदारी लिंक अभी जोड़ना बाकी है।");
-}
-}
+    taskForm.addEventListener("submit", event => {
+      event.preventDefault();
+      const text = taskInput.value.trim();
+      if (!text) {
+        taskInput.focus();
+        return;
+      }
+      addTask(text);
+      taskInput.value = "";
+      taskInput.focus();
+    });
 
-function share(index){
-const p=products[index];
-const message=`${p.name} सिर्फ ₹${p.price} में! RAJAN SMART DEALS`;
-if(navigator.share){
-navigator.share({title:p.name,text:message}).catch(()=>{});
-}else if(navigator.clipboard){
-navigator.clipboard.writeText(message).then(()=>alert("Product details copied!"));
-}else{
-alert(message);
-}
-}
+    filterButtons.forEach(button => {
+      button.addEventListener("click", () => {
+        currentFilter = button.dataset.filter;
+        filterButtons.forEach(filter => filter.setAttribute("aria-pressed", String(filter === button)));
+        renderTasks();
+      });
+    });
 
-const wa="https://wa.me/"+WHATSAPP_NUMBER;
-document.getElementById("whatsapp").href=wa;
-document.getElementById("floatingWhatsApp").href=wa;
+    clearCompletedButton.addEventListener("click", () => {
+      tasks = tasks.filter(task => !task.completed);
+      saveTasks();
+      renderTasks();
+    });
 
-render();
-</script>
+    renderTasks();
+  </script>
 </body>
-  </html>
+</html>
